@@ -1,106 +1,5 @@
 # AsphaltAlive
 
-**AsphaltAlive** is a hackathon-ready web dashboard for analyzing road-segment condition from three input streams:
-
-1. **Road-sensor waveform data**
-   - paired sensors per station
-   - vehicle count, speed, approximate length, and class inferred from the waveform
-   - local distress and pothole hotspot indicators estimated from vibration signatures
-
-2. **Weather and meteorological context**
-   - nearest weather station found automatically from the selected segment location
-   - temperature, precipitation, and humidity pulled online
-   - weather conditions summarized for the data-collection date
-
-3. **Government / maintenance context**
-   - road segment age
-   - last maintained date
-   - entered manually in the dashboard when no general online source is available
-
-The project is designed for a coding-first hackathon: it has a **real full-stack workflow**, **synthetic data generation**, **signal processing**, **location-based weather retrieval**, and a **multi-screen dashboard** that tells a coherent story from raw inputs to maintenance recommendation.
-
-> Note: the repo now includes an **interactive map-based point picker** for selecting the segment. It uses Leaflet/OpenStreetMap by default so the repository runs without a paid key. If you want a true Google Maps base layer later, you can swap the picker component to Google Maps with your own API key.
-
----
-
-## What the dashboard does
-
-### Screen 1 – Segment Setup
-- choose a road segment using an interactive map picker for start/end points
-- optionally use the browser’s current location, then refine the points on the map
-- latitude/longitude fields remain available as a fallback manual entry mode
-- upload a sensor CSV **or** generate a synthetic sensor CSV
-- choose collection date, traffic mix, speed, and sensor settings for synthetic data generation
-
-### Screen 2 – Data Check
-- preview the selected road segment on a map
-- automatically resolve nearest weather station
-- preview sensor waveform data
-- enter road age and last-maintained date
-
-### Screen 3 – Traffic Analytics
-- detect vehicle passages from waveform peaks
-- estimate speed from the time lag between the two sensors at a station
-- estimate vehicle length from occupancy time
-- classify vehicles into **small**, **mid**, and **heavy**
-- compute a simplified ESAL-like loading proxy
-
-### Screen 4 – Weather & Context
-- show temperature, precipitation, and humidity near the selected date
-- show station-level local distress along the segment
-- display road age / maintenance context
-
-### Screen 5 – Road Condition
-- compute health score
-- compute damage score
-- estimate fatigue scenario
-- estimate pothole risk
-- flag local hotspot stations
-- recommend a maintenance action
-
----
-
-## Repository structure
-
-```text
-asphaltalive/
-├── backend/
-│   ├── app/
-│   │   ├── services/
-│   │   │   ├── pavement_analysis.py
-│   │   │   ├── segment.py
-│   │   │   ├── sensor_analysis.py
-│   │   │   ├── sensor_simulator.py
-│   │   │   └── weather.py
-│   │   ├── main.py
-│   │   └── schemas.py
-│   ├── requirements.txt
-│   └── tests/
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── MODEL_ASSUMPTIONS.md
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── MapPanel.jsx
-│   │   │   ├── MetricCard.jsx
-│   │   │   ├── PreviewTable.jsx
-│   │   │   └── TopBar.jsx
-│   │   ├── App.jsx
-│   │   ├── api.js
-│   │   ├── main.jsx
-│   │   └── styles.css
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── sample_data/
-│   ├── asphaltalive_demo_sensor_data.csv
-│   └── government_context_example.json
-└── README.md
-```
-
----
-
 ## Stack
 
 ### Backend
@@ -207,22 +106,6 @@ npm install
 npm run dev
 ```
 
-The dashboard will run at:
-
-```text
-http://localhost:5173
-```
-
-
-The frontend now defaults to calling relative `/api` routes. In normal local development, Vite proxies those routes to `http://127.0.0.1:8000`, so the setup is simpler and the dashboard buttons work without extra environment variables.
-
-If you want to override that behavior, set:
-
-```bash
-VITE_API_BASE_URL=http://localhost:8000
-```
-
----
 
 ## API summary
 
